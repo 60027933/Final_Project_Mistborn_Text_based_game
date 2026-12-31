@@ -63,7 +63,7 @@ class textGame {
         boolean understanding = input.give_option(s, "Have you read mistborn?", "Yes","No",true);
         if(!understanding){
             boolean spoilers = input.give_option(s, "Are you okay with spoilers to Mistborn?","Yes", "No",true);
-            if(!spoilers){ print.s("\nGo read Mistborn. It's a fantastic book. This game can wait fr"); returnValue = false;}
+            if(!spoilers){ print.s("\nGo read Mistborn. It's a fantastic book. This game can wait fr\n"); returnValue = false;}
             if(!understanding && spoilers) {
                 print.s("Alright. I'm about to get you up to speed on the basic lore, so feel free to opt out now:");
                 if(input.give_option(s,"\n( Continue , Exit )","Continue","Exit",false)){
@@ -93,17 +93,17 @@ class textGame {
         print.s("\n\nYou are a skaa assigned to work the fields in the TRESTING PLANTATION.");
         print.pause(8);
         print.s("\nNow, after yet another harsh workday, you find yourself nodding off to sleep....");
-        print.pause(20);
-        print.s("\nYou hear screams from outside!");
         print.pause(10);
+        print.s("\nYou hear screams from outside!");
+        print.pause(5);
         print.s("\nWhat's going on? You almost rush outside, but are stopped by the mists...");
-        print.pause(15);
+        print.pause(5);
         print.s("\nNevertheless, mustering up your courage, you manage to peak out the door.");
         print.pause(5);
         print.s("\nThe Manor is burning.");
         print.pause(5);
         print.s("\nBut what can you do except wait until morning?");
-        print.pause(20);
+        print.pause(10);
         print.s("\nIt was a long, sleepless night. Eventually, the sun rose and the mists faded and you rushed outside to find out what was going on.");
         print.pause(5);
         print.s("\n\nIt turns out that a strange man in a strange cloak showed up yesterday who called himself Kelsier, the survivor of Hathsin. He entered the Manor and burned it to the ground, killing everyone inside to save a little girl.");
@@ -152,22 +152,24 @@ class textGame {
         }
         return player;
     }
-    public static player gameEnd(player player, Scanner s){
+    public static player gameEnd(player player, Scanner  s){
         print.s("\n\nGAME OVER\n");
         print.s("STATS:");
-        print.s("You survived until " + player.time.timeFormat() +".");
-        player.status();
+        player.end_status();
         print.pause();
-        print.s("\n\n\nTYPE ANYTHING AND HIT ENTER TO RESTART.");
+        // THIS DOESN'T WORK BECAUSE CMD DON'T TAKE THOSEE CODES FR... Would work for most terminals
+        // but not the one that I use it with.
+        /*print.s("\n\n\nTYPE ANYTHING AND HIT ENTER TO RESTART.");
         player = restart(player);
         s.next();
 
         System.out.print("\033[H\033[2J");
         System.out.flush();
+
         if(checkPlayerUnderstanding(s)){
                 beginStory(s);
                 player = gameTurn(player,s);
-        }
+        }*/
         return player;
     }
     public static void clear(){
