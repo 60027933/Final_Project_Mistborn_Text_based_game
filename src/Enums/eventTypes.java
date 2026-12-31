@@ -6,5 +6,6 @@ public enum eventTypes {
     CHARACTER,
     INVENTORY,
     QUEST,
-    SHOP
+    SHOP 
 }
+
