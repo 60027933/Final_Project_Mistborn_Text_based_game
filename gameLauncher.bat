@@ -120,10 +120,11 @@ echo Attempting fullscreen...
 powershell -command "Add-Type -Name W -Namespace '' -MemberDefinition '[DllImport(\"user32.dll\")] public static extern bool ShowWindow(IntPtr h, int n); [DllImport(\"kernel32.dll\")] public static extern IntPtr GetConsoleWindow();'; [W]::ShowWindow([W]::GetConsoleWindow(), 3)"
 
 timeout 1 > NUL
+:loop
 cls
-
 mode con: cols=100 lines=40
-
 java -cp bin src/textGame
 pause
 echo.
+timeout /t 2 >nul
+goto loop
