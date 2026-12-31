@@ -47,14 +47,15 @@ public class battle {
             //Get player input.
             int player_input = -1; //default
             while(player_input == -1 || player_input == 3){
-                player_input = input.give_options(s,"\nWhat decision do you make?",new String[]{"Flee","Fight","Defend","Status"});
+                String prompt = choose.fromStrings(new String[]{"\nWhat dicision do you make?","What do you do?"},r);
+                player_input = input.give_options(s,prompt,new String[]{"Flee","Fight","Defend","Status"});
                 if(player_input == 3) player.status();    
             } 
             //Player Attacks or attempts to flee.
             if(player_input == 0){
                 int coinflip = r.nextInt(2);
                 if(coinflip == 0){
-                    print.s(choose.fromStrings(new String[]{"You manage to get away.","You successfully flee!"}, r));
+                    print.s(choose.fromStrings(new String[]{"You manage to get away.","You successfully flee!","You hightail it out of there as fast as you can."}, r));
                     break;
                 }else{
                     print.s(choose.fromStrings(new String[]{"You try to flee, but done got yanked by the collar backwards.","You fail to flee."}, r));
@@ -64,14 +65,18 @@ public class battle {
                 if(enemies.size() == 1){
                     // ACCURACY % RANDOM CHECK
                     // based off of the ENEMIES EVASION and YOUR ACCURACY
-                    print.s(30, String.format("\nYou attack for %d Damage!",player.dmg));
+                    print.s(30, choose.fromStrings(new String[]{
+                        String.format("\nYou lash out for %d Damage!",player.dmg),
+                        String.format("\nYou attack for %d Damage!",player.dmg),
+                        String.format("\nYou hit for %d Damage!",player.dmg),
+                    },r));                    
                     print.pause();
                     enemies.get(0).health -= player.dmg;
                     if(enemies.get(0).health <= 0) print.s(30,"\nYou defeated the "+enemyName+"!");
                     print.pause();
                 }
                 else{
-                    print.s("Which enemy do you want to attack?");
+                    print.s("\nWhich enemy do you want to attack?");
                     String[] atkOptions = new String[enemies.size()];
                     for(int i = 0; i < enemies.size(); i++){
                         atkOptions[i] = String.valueOf(i+1); // from 1 instead of 0
@@ -79,7 +84,7 @@ public class battle {
                     while(true){
                         int pInput = input.give_options(s,"",atkOptions);
                         if(enemies.get(pInput).health <= 0){
-                            print.s("\nThey're already dead. You could kick their corpse, I guess.");
+                            print.s("\nThey're already dead. You could desecrate their corpse, I guess.");
                             boolean IWantToKickTheCorpse = input.give_option(s,"\n( Yes, No )", "yes","no",false);
                             if(IWantToKickTheCorpse){
                                 print.s(30, choose.fromStrings(new String[]{
@@ -88,12 +93,17 @@ public class battle {
                                     String.format("\nYou beat %s #%d's corpse for %d Damage!",
                                         enemyName,pInput+1,player.dmg)
                                 },r));
+                                print.pause();
                                 enemies.get(pInput).health-=player.dmg;
                                 break;
                             }
                         }
                         else{
-                            print.s(30, String.format("\nYou attack for %d Damage!",player.dmg));
+                            print.s(30, choose.fromStrings(new String[]{
+                                String.format("\nYou lash out for %d Damage!",player.dmg),
+                                String.format("\nYou attack for %d Damage!",player.dmg),
+                                String.format("\nYou hit for %d Damage!",player.dmg),
+                            },r));
                             print.pause();
                             enemies.get(pInput).health -= player.dmg;
                             if(enemies.get(pInput).health <= 0) print.s(30,"\nYou defeated "+enemyName+" #"+String.valueOf(pInput+1)+"!");
@@ -104,7 +114,11 @@ public class battle {
 
                 }
             }else if(player_input == 2){ // PLAYER DEFENDS
-                print.s("\nYou defend, gaining +0.2 defense this turn!");
+                print.s(choose.fromStrings(new String[]{
+                    "\nYou raise your arms in a defensive posture, bracing for impact. \n+0.2 defense this turn!",
+                    "\nYou ground your stance, bending your knees and bringing your arms up to defend your face. \n+0.2 defense this turn!",
+                    "\nYou tuck your chin, widen your stance, and turn sideways to brace for impact. \n+0.2 defense this turn!"
+                }, r));
                 player.def += 0.2;
             }
             print.pause();
@@ -135,9 +149,8 @@ public class battle {
                                 dmg*=3;
                                 energyCost = 40;
                             }
-
                             if(ThreadLocalRandom.current().nextDouble() > player.evasion){ // PLAYER EVASION CHECK
-                                print.s(30, String.format("\n%s #%d %s for %d Damage!",enemyName,i+1,enemies.get(i).state == enemyStates.PREPARING ? "makes a LARGE ATTACK" : "attacks", (int)dmg));
+                                print.s(30, String.format("\n%s #%d %s for %d Damage!",enemyName,i+1,enemies.get(i).state == enemyStates.PREPARING ? "makes a BIG ATTACK" : "attacks", (int)dmg));
                                 print.pause();
                                 player.health-= dmg;
                             }else{
