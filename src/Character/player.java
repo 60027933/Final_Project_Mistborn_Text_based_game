@@ -72,6 +72,21 @@ public class player {
             print.s("\n Date of Death: " + time.timeFormat());
             print.pause();
             print.s("\nThe coins you had in your purse: " + currency + "\n");
+            print.pause();
+            print.s("Battle stats:"
+                +   "\n\t"
+                +       "Health: "
+                +           health
+                +   "\n\t"
+                +       "Defense: "
+                +           def
+                +   "\n\t"
+                +       "Evasion: "
+                +           evasion
+                +   "\n\t"
+                +       "Accuracy:"
+                +           accuracy
+            );
         }
     }
     
